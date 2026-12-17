@@ -1,0 +1,31 @@
+{
+  "_about": "Pass / fail limits of the Thor Stress Test Monitor. Read when the tool starts; the Settings page shows them in a read-only table.",
+  "_warning": "CHANGING THESE LIMITS CAN DAMAGE THE THOR. Raising a temperature limit lets a test run the Thor hotter before it fails or before the loads are stopped. Change a value only with the Thor's ratings in hand, and keep a copy of the original file.",
+  "_units": "Temperatures are in degrees Celsius whatever unit the window shows. Power is in watts, the fan in percent of full drive. null means the limit is not judged.",
+  "_bounds": "Whatever this file says, the tool stops the loads by 114 C and does not accept a tj pass limit above 110 C.",
+  "version": 1,
+  "limits": {
+    "tj_pass_max_c": 80,
+    "tj_stop_c": 100,
+    "tj_stop_max_c": 114,
+    "nvme_pass_max_c": null,
+    "board_pass_max_c": null,
+    "vin_pass_max_w": null,
+    "settle_drift_c": 0.5,
+    "cooldown_band_c": 5,
+    "fan_manual_min_pct": 30,
+    "power_mode_w": 120
+  },
+  "_meaning": {
+    "tj_pass_max_c": "PASS limit of tj. A test passes when its peak tj stays below this. 80 C is this Thor's first trip point.",
+    "tj_stop_c": "Stop limit of tj (default). The loads are stopped when tj reaches this. It is the starting value of the box under the toolbar.",
+    "tj_stop_max_c": "Stop limit of tj (highest allowed). The highest value the stop-limit box accepts. The Thor shuts down by itself at 114.5 C.",
+    "nvme_pass_max_c": "PASS limit of the NVMe drive. A test fails when the drive's peak reaches this. Not judged while empty (null).",
+    "board_pass_max_c": "PASS limit of the board sensor. A test fails when the board sensor's peak reaches this. Not judged while empty (null).",
+    "vin_pass_max_w": "PASS limit of the input power. A test fails when the input power's peak reaches this. Not judged while empty (null).",
+    "settle_drift_c": "Settled within. A test is 'still rising at the end' when its last minute is this much above the minute before.",
+    "cooldown_band_c": "Cool-down band. The cool-down time runs until tj is within this of its idle value.",
+    "fan_manual_min_pct": "Lowest manual fan speed. The lowest fan speed Settings accepts when the fan is set by hand. 30 % is what this Thor idles at.",
+    "power_mode_w": "Power mode line. The dashed line on the power plot. Shown for reference; not a pass / fail limit."
+  }
+}

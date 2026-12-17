@@ -1,0 +1,85 @@
+#!/bin/sh
+# thor_fan: set the Jetson Thor's fan by hand, or give it back to NVIDIA's fan service. Part of the Thor Stress Test Monitor.
+# It is installed ON THE THOR as /usr/local/sbin/thor_fan and run through sudo by the monitor (Settings, Thor fan):
+#     thor_fan <percent>    stop the nvfancontrol service and hold the fan's drive at 20..100 percent
+#     thor_fan auto         end the hold and start the nvfancontrol service again: the Thor controls its own fan
+#     thor_fan status       say who controls the fan, and the drive and speed now
+# A manual setting lasts until "thor_fan auto" or until the Thor restarts (the service starts at boot).
+#
+# Why a hold is needed (seen on testthora25, Dec 4 2026): with nvfancontrol stopped, the kernel's thermal control still owns the
+# fan as a cooling device (pwm-fan, bound to the trip points) and puts the drive back to its own level a few seconds after a
+# write. So a small background loop keeps the drive from falling below what was asked. It only ever RAISES the drive: when the
+# kernel asks for more than was set by hand (the chip is past a trip point), the kernel's higher value stands.
+VERSION=3         # 3 (0.1.20): the hold runs as a systemd unit; 2 (0.1.18): a hold loop; 1 (0.1.13): one write, no hold
+UNIT=thor-fan-hold
+MIN=20            # never below this by hand, whatever is asked: a stopped fan under load can overheat the Thor
+
+H="${THOR_FAN_HWMON:-/sys/class/hwmon}"        # (these two variables are for the tool's own checks; sudo does not pass them on)
+PIDFILE="${THOR_FAN_RUN:-/run}/thor_fan.pid"
+pwm=""; rpm=""
+for d in "$H"/hwmon*; do
+    [ "$(cat "$d/name" 2>/dev/null)" = pwmfan ] && [ -e "$d/pwm1" ] && pwm="$d/pwm1"
+    [ -r "$d/rpm" ] && rpm="$d/rpm"
+done
+[ -n "$pwm" ] || { echo "thor_fan: no pwmfan drive was found under $H" >&2; exit 3; }
+
+# The hold runs as a systemd unit of its own (thor-fan-hold), so it does not belong to the ssh or sudo session that started it
+# and cannot end with that session. Where systemd-run is not usable, a detached loop is used instead.
+use_systemd() { [ -z "$THOR_FAN_NO_SYSTEMD" ] && command -v systemd-run >/dev/null 2>&1; }
+
+holder() {        # the pid of the running hold loop, or nothing
+    p=$(cat "$PIDFILE" 2>/dev/null)
+    [ -n "$p" ] && kill -0 "$p" 2>/dev/null && grep -q thor_fan "/proc/$p/cmdline" 2>/dev/null && echo "$p"
+}
+
+unhold() {
+    if use_systemd; then
+        systemctl stop "$UNIT" 2>/dev/null
+        systemctl reset-failed "$UNIT" 2>/dev/null
+    fi
+    p=$(holder); [ -n "$p" ] && kill "$p" 2>/dev/null
+    rm -f "$PIDFILE"
+}
+
+say() {
+    mode=manual; systemctl is-active --quiet nvfancontrol 2>/dev/null && mode=auto
+    hold=""; [ -n "$(holder)" ] && hold=" hold=$(cat "$PIDFILE.want" 2>/dev/null)"
+    echo "fan=$mode pwm=$(cat "$pwm" 2>/dev/null) rpm=$( [ -n "$rpm" ] && cat "$rpm" 2>/dev/null )$hold helper=$VERSION"
+}
+
+case "$1" in
+    status)
+        say ;;
+    auto)
+        unhold; rm -f "$PIDFILE.want"
+        systemctl start nvfancontrol || { echo "thor_fan: the nvfancontrol service could not be started" >&2; exit 4; }
+        say ;;
+    _hold)        # the background loop itself (started below, never by hand): keep the drive from falling below $2
+        echo $$ > "$PIDFILE"
+        while :; do
+            cur=$(cat "$pwm" 2>/dev/null)
+            [ -n "$cur" ] && [ "$cur" -lt "$2" ] && echo "$2" > "$pwm" 2>/dev/null
+            sleep 0.5
+        done ;;
+    ''|*[!0-9]*)
+        echo "usage: thor_fan <percent $MIN..100> | auto | status" >&2; exit 2 ;;
+    *)
+        [ "$1" -ge "$MIN" ] && [ "$1" -le 100 ] || { echo "thor_fan: $1 is outside $MIN..100 percent" >&2; exit 2; }
+        want=$(( ($1 * 255 + 50) / 100 ))
+        unhold
+        systemctl stop nvfancontrol 2>/dev/null
+        echo "$want" > "$pwm" || { echo "thor_fan: the fan's drive could not be written ($pwm)" >&2; exit 5; }
+        echo "$want" > "$PIDFILE.want"
+        self=$(readlink -f "$0" 2>/dev/null || echo "$0")
+        started=""
+        if use_systemd; then
+            systemd-run --quiet --collect --unit="$UNIT" --description="Thor fan held by hand (Thor Stress Test Monitor)" \
+                sh "$self" _hold "$want" >/dev/null 2>&1 && started=1
+        fi
+        if [ -z "$started" ]; then
+            setsid sh "$self" _hold "$want" </dev/null >/dev/null 2>&1 &
+        fi
+        n=0; while [ -z "$(holder)" ] && [ $n -lt 20 ]; do sleep 0.1; n=$((n + 1)); done
+        [ -n "$(holder)" ] || { echo "thor_fan: the fan was set, but the loop that holds it did not start" >&2; exit 6; }
+        say ;;
+esac

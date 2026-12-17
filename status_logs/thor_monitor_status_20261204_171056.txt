@@ -1,0 +1,30 @@
+16:15:26  Thor Stress Test Monitor 0.1.24. Results are saved in /home/apptronik/repos/thor_perf_test/perf_data
+16:15:26  each test's report and data are written into /home/apptronik/repos/thor_perf_test/test_results
+16:15:26  pass / fail limits from /home/apptronik/repos/thor_perf_test/test_limits.json: tj passes under 80 C, the loads stop at 100 C
+16:16:23  Thor fan: 85 % (fan=manual pwm=217 rpm=1756 hold=217 helper=3)
+16:16:35  settings saved in /home/apptronik/repos/thor_perf_test/thor_monitor_settings.json (tests hold the fan at 85 %)
+16:16:39  recording the Thor's statistics from apptronik@10.42.0.55 ...
+16:16:39  Thor testthora25: 14 cores, power mode 120W, first trip point 80 °C, stress-ng ready, gpu-burn ready
+16:16:40  recording: the first sample arrived from apptronik@10.42.0.55
+16:16:56  default test times: ARM 10, GPU 5, Memory 10, Full 30 min
+16:16:58  settings saved in /home/apptronik/repos/thor_perf_test/thor_monitor_settings.json (tests hold the fan at 85 %)
+16:19:29  the fan is held at 85 % for this test and returns to automatic when it ends (Settings, Thor fan)
+16:19:29  ARM + GPU + Memory stress started for 30 min; it is stopped and fails if tj reaches 80 °C
+16:19:30  Thor fan: 85 % (fan=manual pwm=217 rpm=4663 hold=217 helper=3)
+16:36:02  FAIL: tj 80.2 reached the 80 °C limit: the test was stopped
+16:36:03  ARM stress ended on the Thor (stopped)
+16:36:03  GPU stress ended on the Thor (stopped)
+16:36:03  Memory stress ended on the Thor (stopped)
+16:36:03  ARM + GPU + Memory stress: FAIL: tj 80.2 reached the 80 °C limit   report: /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261204_161929_arm-gpu-mem_FAIL_report.txt
+16:36:03  Thor fan: automatic (fan=auto pwm=217 rpm=4908 helper=3)
+16:36:25  Thor fan: 100 % (fan=manual pwm=192 rpm=1782 hold=255 helper=3)
+16:36:39  settings saved in /home/apptronik/repos/thor_perf_test/thor_monitor_settings.json (tests hold the fan at 100 %)
+16:38:50  the fan is held at 100 % for this test and returns to automatic when it ends (Settings, Thor fan)
+16:38:50  ARM + GPU + Memory stress started for 30 min; it is stopped and fails if tj reaches 80 °C
+16:38:51  Thor fan: 100 % (fan=manual pwm=255 rpm=5598 hold=255 helper=3)
+17:08:51  ARM stress finished its time; the record goes on for the cool-down
+17:08:51  Memory stress finished its time; the record goes on for the cool-down
+17:09:26  GPU stress finished its time; the record goes on for the cool-down
+17:09:26  ARM + GPU + Memory stress: PASS   report: /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261204_163850_arm-gpu-mem_PASS_report.txt
+17:09:27  Thor fan: automatic (fan=auto pwm=255 rpm=5672 helper=3)
+17:10:52  saved thor_thermal_20261204_171052_arm_gpu_mem.csv (3239 samples) and its summary in perf_data/

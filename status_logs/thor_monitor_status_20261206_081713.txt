@@ -1,0 +1,43 @@
+08:14:06  Thor Stress Test Monitor 0.1.25. Results are saved in /home/apptronik/repos/thor_perf_test/perf_data
+08:14:06  each test's report and data are written into /home/apptronik/repos/thor_perf_test/test_results
+08:14:06  pass / fail limits from /home/apptronik/repos/thor_perf_test/test_limits.json: tj passes under 80 C, the loads stop at 100 C
+08:14:30  default test times: ARM 10, GPU 5, Memory 10, Full 1440 min
+08:14:37  recording the Thor's statistics from apptronik@10.42.0.55 ...
+08:14:37  long test (24.0 h): about 86400 samples at one every 1 s; "Sample every 5" or more keeps the plot quick. Keep this PC awake and the cable in: the loads end if the link drops. The test's data is written to test_results every 60 min while it runs.
+08:14:37  the fan is held at 90 % for this test and returns to automatic when it ends (Settings, Thor fan)
+08:14:37  ARM + GPU + Memory stress started for 1440 min; it is stopped and fails if tj reaches 80 °C
+08:14:38  Thor testthora25: 14 cores, power mode 120W, first trip point 80 °C, stress-ng ready, gpu-burn ready
+08:14:38  Thor fan: 90 % (fan=manual pwm=230 rpm=1780 hold=230 helper=3)
+08:14:39  recording: the first sample arrived from apptronik@10.42.0.55
+08:14:41  settings saved in /home/apptronik/repos/thor_perf_test/thor_monitor_settings.json (tests hold the fan at 90 %)
+09:14:37  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (3584 samples)
+10:14:37  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (7168 samples)
+11:14:38  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (10753 samples)
+12:14:38  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (14338 samples)
+13:14:38  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (17923 samples)
+14:14:38  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (21507 samples)
+15:14:39  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (25092 samples)
+16:14:39  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (28677 samples)
+17:14:40  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (32262 samples)
+18:14:40  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (35847 samples)
+19:14:40  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (39432 samples)
+20:14:40  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (43017 samples)
+21:14:41  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (46602 samples)
+22:14:42  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (50188 samples)
+23:14:43  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (53774 samples)
+00:14:45  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (57360 samples)
+01:14:46  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (60946 samples)
+02:14:47  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (64531 samples)
+03:14:47  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (68116 samples)
+04:14:48  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (71702 samples)
+05:14:50  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (75289 samples)
+06:14:52  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (78875 samples)
+07:14:54  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (82462 samples)
+08:14:37  ARM stress finished its time; the record goes on for the cool-down
+08:14:40  Memory stress finished its time; the record goes on for the cool-down
+08:14:54  test data so far kept in /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_RUNNING_data.csv (86048 samples)
+08:15:13  GPU stress finished its time; the record goes on for the cool-down
+08:15:15  ARM + GPU + Memory stress: PASS   report: /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261205_081437_arm-gpu-mem_PASS_report.txt
+08:15:15  Thor fan: automatic (fan=auto pwm=230 rpm=5029 helper=3)
+08:16:56  saved thor_thermal_20261206_081655_arm_gpu_mem.csv (86166 samples) and its summary in perf_data/
+08:17:03  saved thor_thermal_20261206_081702_arm_gpu_mem.csv (86173 samples) and its summary in perf_data/

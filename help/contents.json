@@ -1,0 +1,9 @@
+{
+  "note": "The books of the Thor Stress Test Monitor help, in the order of the contents. A file that is missing is skipped. A document's first # heading is its title; ## headings are its chapters.",
+  "books": [
+    {"file": "help/00_welcome.md"},
+    {"file": "documentation/Thor_Stress_Test_Monitor_User_Guide.md"},
+    {"file": "help/30_troubleshooting.md"},
+    {"file": "help/90_whats_new.md"}
+  ]
+}

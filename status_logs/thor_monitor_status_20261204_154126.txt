@@ -1,0 +1,19 @@
+15:37:19  Thor Stress Test Monitor 0.1.22. Results are saved in /home/apptronik/repos/thor_perf_test/perf_data
+15:37:19  each test's report and data are written into /home/apptronik/repos/thor_perf_test/test_results
+15:37:19  pass / fail limits from /home/apptronik/repos/thor_perf_test/test_limits.json: tj passes under 80 C, the loads stop at 100 C
+15:37:35  recording the Thor's statistics from apptronik@10.42.0.55 ...
+15:37:36  Thor testthora25: 14 cores, power mode 120W, first trip point 80 °C, stress-ng ready, gpu-burn ready
+15:37:37  recording: the first sample arrived from apptronik@10.42.0.55
+15:38:03  ARM + GPU + Memory stress started for 30 min; it is stopped and fails if tj reaches 80 °C
+15:38:17  ARM + GPU + Memory stress: stop sent to the Thor
+15:38:18  ARM stress ended on the Thor (stopped)
+15:38:18  GPU stress ended on the Thor (stopped)
+15:38:18  Memory stress ended on the Thor (stopped)
+15:38:18  ARM + GPU + Memory stress: ABORTED: stopped by the operator   report: /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261204_153803_arm-gpu-mem_ABORTED_report.txt
+15:38:35  Thor fan: 50 % (fan=manual pwm=128 rpm=1726 hold=128 helper=3)
+15:38:56  default test times: ARM 10, GPU 5, Memory 10, Full 1 min
+15:39:14  ARM + GPU + Memory stress started for 1 min; it is stopped and fails if tj reaches 80 °C
+15:40:15  ARM stress finished its time; the record goes on for the cool-down
+15:40:17  Memory stress finished its time; the record goes on for the cool-down
+15:40:53  GPU stress finished its time; the record goes on for the cool-down
+15:40:53  ARM + GPU + Memory stress: PASS   report: /home/apptronik/repos/thor_perf_test/test_results/thor_test_20261204_153914_arm-gpu-mem_PASS_report.txt

@@ -1,0 +1,5 @@
+# Python packages of the Thor Stress Test Monitor. The installer loads them into the tool's own environment (venv):
+#     venv/bin/python -m pip install -r requirements.txt
+pillow>=9.0
+# only for the checks in simulation/ (python3 -m pytest simulation/); the tool itself does not use it
+pytest>=7.0

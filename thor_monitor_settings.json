@@ -1,0 +1,27 @@
+{
+  "collapsed_groups": [],
+  "cpu_duty_pct": 100,
+  "default_minutes": {
+    "all": 5.0,
+    "arm": 5.0,
+    "gpu": 5.0,
+    "mem": 5.0
+  },
+  "defaults_rev": 2,
+  "fan_in_tests": true,
+  "fan_pct": 90.0,
+  "gpu_duty_pct": 100,
+  "hidden": [
+    "board2_c"
+  ],
+  "hidden_groups": [
+    "Fan",
+    "Power"
+  ],
+  "sample_s": 1.0,
+  "stop_c": 100.0,
+  "temp_unit": "C",
+  "theme": "light",
+  "thor_ip": "10.42.0.55",
+  "thor_user": "apptronik"
+}
